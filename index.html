@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>2027.exe • Chrissy’s Vision Board</title>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				color: #faf7ff;
+				background: radial-gradient(ellipse at 24% 0, #331c57 0, transparent 48%), radial-gradient(ellipse at 100% 50%, #092539, transparent 50%), #090919;
+				font: 16px/1.5 system-ui, sans-serif;
+				min-height: 100vh;
+			}
+
+			main {
+				max-width: 1140px;
+				margin: auto;
+				padding: 24px 28px 48px;
+			}
+
+			button {
+				font: inherit;
+				color: inherit;
+				background: transparent;
+				cursor: pointer;
+				border: 0;
+				padding: 0;
+			}
+
+			button:focus-visible {
+				outline: 3px solid #68fff3;
+				outline-offset: 3px;
+			}
+
+			nav, section, .row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+			}
+
+			nav {
+				padding-bottom: 18px;
+				border-bottom: 1px solid #ffffff24;
+			}
+
+			.brand, small {
+				font: bold 12px/1.5 monospace;
+				letter-spacing: 2px;
+				text-transform: uppercase;
+				color: #8ff6ed;
+			}
+
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+			}
+
+			.brand svg {
+				width: 34px;
+				height: 34px;
+			}
+
+			.btn {
+				border: 1px solid #c3b9fd55;
+				border-radius: 24px;
+				padding: 10px 17px;
+				font-size: 14px;
+				font-weight: 600;
+				background: #141228aa;
+			}
+
+			.btn:hover, .on {
+				background: #392958;
+				border-color: #ceaeff;
+			}
+
+			header {
+				text-align: center;
+				padding: 28px 0 34px;
+			}
+
+			h1 {
+				font: italic clamp(64px, 9vw, 110px)/1 Georgia, serif;
+				letter-spacing: -.055em;
+				margin: 0;
+				background: linear-gradient(165deg, #fff 28%, #b7faff 45%, #d2afff 57%, #fff 70%);
+				background-clip: text;
+				color: transparent;
+			}
+
+			h1 span {
+				font-size: .75em;
+			}
+
+			.sub {
+				font: italic 25px Georgia;
+				letter-spacing: 1px;
+				color: #dfcfff;
+				margin: 9px 0 17px;
+			}
+
+			progress {
+				display: block;
+				margin: 0 auto 8px;
+				width: 230px;
+				height: 7px;
+				appearance: none;
+				border: none;
+				border-radius: 8px;
+				overflow: hidden;
+				background: #443759;
+			}
+
+			progress::-webkit-progress-bar {
+				background: #443759;
+			}
+
+			progress::-webkit-progress-value {
+				background: linear-gradient(90deg, #bd8aff, #68fff3);
+			}
+
+			progress::-moz-progress-bar {
+				background: #68fff3;
+			}
+
+			#count {
+				font: 13px monospace;
+				color: #a3ecec;
+			}
+
+			h2 {
+				font: normal 30px Georgia;
+				margin: 0;
+			}
+
+			section {
+				margin-bottom: 15px;
+			}
+
+			#hint {
+				font-size: 14px;
+				color: #c6bfdc;
+				margin: 5px 0 0;
+			}
+
+			#grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 18px;
+			}
+
+			.tile {
+				border-radius: 20px;
+				overflow: hidden;
+				position: relative;
+				aspect-ratio: 1.45;
+				border: 1px solid #bba5ff65;
+				background: #1b1730;
+				transition: transform .2s;
+				text-align: left;
+			}
+
+			.tile:hover {
+				transform: translateY(-3px);
+				border-color: #82e9ff;
+			}
+
+			.art {
+				width: 100%;
+				height: 100%;
+				display: block;
+			}
+
+			.shade {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				flex-direction: column;
+				justify-content: end;
+				padding: 18px;
+				background: linear-gradient(transparent 36%, #09051caa 58%, #08061afa);
+			}
+
+			.shade strong {
+				font: normal clamp(21px, 2vw, 28px)/1.1 Georgia;
+				margin-top: 4px;
+			}
+
+			.shade small {
+				font-size: 11px;
+				text-shadow: 0 1px 3px black;
+			}
+
+			.corner {
+				position: absolute;
+				top: 12px;
+				right: 12px;
+				border: 1px solid #ffffff77;
+				background: #09091cbd;
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				display: grid;
+				place-items: center;
+				font-size: 20px;
+			}
+
+			.done .corner, .primary {
+				background: #95f2e6;
+				color: #101028;
+			}
+
+			.selected {
+				outline: 3px solid #8efbee;
+				outline-offset: 2px;
+			}
+
+			footer {
+				text-align: center;
+				color: #c0b6d5;
+				margin: 30px 0 0;
+				font-size: 13px;
+			}
+
+			dialog {
+				width: min(460px, 94vw);
+				padding: 0;
+				background: #17142b;
+				color: white;
+				border: 1px solid #8470ad;
+				border-radius: 22px;
+				max-height: 90dvh;
+			}
+
+			dialog::backdrop {
+				background: #050313d9;
+				backdrop-filter: blur(6px);
+			}
+
+			#close {
+				position: absolute;
+				top: 10px;
+				right: 10px;
+				font-size: 26px;
+				width: 44px;
+				height: 44px;
+				background: #0e0b22de;
+				border-radius: 50%;
+				z-index: 1;
+			}
+
+			#detail .art {
+				height: clamp(145px, 28vh, 280px);
+			}
+
+			.copy {
+				padding: 24px;
+			}
+
+			.copy p {
+				color: #ded8ef;
+			}
+
+			.copy h2 {
+				margin-top: 6px;
+			}
+
+			#poster {
+				display: block;
+				max-height: 88dvh;
+				max-width: 100%;
+				margin: auto;
+			}
+
+			dialog.wall {
+				width: fit-content;
+			}
+
+			@media (max-width: 850px) {
+				#grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media (max-width: 570px) {
+				main {
+					padding: 16px;
+				}
+
+				#grid {
+					grid-template-columns: 1fr;
+					gap: 15px;
+				}
+
+				.brand {
+					font-size: 10px;
+					letter-spacing: 1px;
+				}
+
+				.btn {
+					padding: 10px 13px;
+					font-size: 13px;
+				}
+
+				.sub {
+					font-size: 21px;
+				}
+
+				h2 {
+					font-size: 25px;
+				}
+
+				header {
+					padding: 24px 0;
+				}
+
+				.tile {
+					aspect-ratio: 1.6;
+				}
+
+				.shade strong {
+					font-size: 26px;
+				}
+
+				section .btn {
+					flex-shrink: 0;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.tile {
+					transition: none;
+				}
+			}
+
+			[hidden] {
+				display: none!important;
+			}
+
+			#scene {
+				position: relative;
+				overflow: hidden;
+				background: #090819;
+				min-height: 100svh;
+			}
+
+			#canvas {
+				width: 100%;
+				aspect-ratio: 852/1846;
+				position: relative;
+				margin-top: clamp(max(-38vw, 80px - 52vw), calc(50svh - 119vw), 0px);
+				margin-bottom: clamp(max(-21vw, 50px - 31vw), calc(50svh - 97.66vw), 0px);
+			}
+
+			#paper {
+				display: block;
+				width: 100%;
+				height: 100%;
+				pointer-events: none;
+			}
+
+			#bar {
+				position: absolute;
+				left: 30.75%;
+				width: 37.18%;
+				top: 34.34%;
+				height: .98%;
+				background: #191837;
+				border: 1px solid #ccbaff;
+				border-radius: 10vw;
+				overflow: hidden;
+				box-shadow: 0 0 9px #8becff;
+			}
+
+			#fill {
+				height: 100%;
+				background: repeating-linear-gradient(98deg, transparent 0 4.8%, #443170 5% 6%), linear-gradient(90deg, #b890ff, #70fffa);
+				transition: width .4s;
+			}
+
+			#tools {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: clamp(10px, 1.5vw, 26px) 4vw;
+				gap: 6px;
+				color: #e7ddff;
+				font-size: clamp(12px, 1.3vw, 17px);
+			}
+
+			#tools b {
+				color: #8df5ef;
+				font-weight: 600;
+			}
+
+			#tools button {
+				background: #211d3e;
+			}
+
+			.spot {
+				position: absolute;
+				display: block;
+				background: transparent;
+				border-radius: 20%;
+				touch-action: manipulation;
+			}
+
+			.pin {
+				position: absolute;
+				display: grid;
+				place-items: center;
+				transform: translate(-50%, -50%);
+				height: clamp(21px, 3vw, 38px);
+				aspect-ratio: 1;
+				border-radius: 50%;
+				border: 1px solid #c7ffff;
+				background: #131434e8;
+				color: #c1fcff;
+				box-shadow: 0 0 0 4px #83edff33, 0 0 16px #3e93ff;
+				font: normal clamp(17px, 2vw, 26px)/1 system-ui;
+			}
+
+			.spot:hover .pin, .spot:focus-visible .pin, .hit .pin {
+				background: #96fff2;
+				color: #0a0a24;
+			}
+
+			.spot:focus-visible {
+				outline-offset: -4px;
+			}
+
+			#sceneNote {
+				position: absolute;
+				bottom: 1.6vw;
+				width: 100%;
+				text-align: center;
+				color: #d7caed;
+				font-size: clamp(12px, 1.2vw, 17px);
+				margin: 0;
+			}
+
+			@media (max-width: 600px) {
+				#sceneNote {
+					bottom: 4vw;
+				}
+
+				#tools {
+					top: 2vw;
+				}
+
+				#tools button {
+					padding: 8px 11px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+
+		<!-- The wallpaper is the first view visitors see. -->
+		<div id="scene" role="main" aria-label="Chrissy’s interactive vision board">
+			<div id="canvas">
+				<img id="paper" alt="2027.exe — Future Loading. Dreams Unlocked.">
+				<div id="bar" aria-hidden="true">
+					<div id="fill"></div>
+				</div>
+			</div>
+			<div id="tools">
+				<span>
+					Chrissy’s vision board ·
+					<b id="score" aria-live="polite"></b>
+				</span>
+				<button class="btn" id="cards">Card view ⇄</button>
+			</div>
+			<p id="sceneNote">Tap a picture to explore my dreams.</p>
+		</div>
+
+		<!-- Card view stays hidden until you select it. -->
+		<main hidden>
+			<nav>
+				<div class="brand">
+					<svg viewBox="0 0 40 40" aria-hidden="true">
+						<path
+							fill="#b792ff"
+							d="M19 22Q-3 16 4 3Q17 5 19 22M21 22Q43 16 36 3Q23 5 21 22"
+						/>
+						<path
+							fill="#75e8ed"
+							d="M19 23Q5 17 7 33Q13 40 19 23M21 23Q35 17 33 33Q27 40 21 23"
+						/>
+					</svg>
+					Chrissy’s vision board
+				</div>
+				<button class="btn" id="wall">Wallpaper view</button>
+			</nav>
+			<header>
+				<h1>
+					2027
+					<span>.exe</span>
+				</h1>
+				<div class="sub">Future Loading</div>
+				<progress value="0" max="8" aria-label="Dreams unlocked"></progress>
+				<div id="count" aria-live="polite"></div>
+			</header>
+			<section>
+				<div>
+					<h2>My eight dreams</h2>
+					<p id="hint" aria-live="polite"></p>
+				</div>
+				<button class="btn" id="move" aria-pressed="false">⇄ Rearrange</button>
+			</section>
+			<div id="grid"></div>
+			<footer id="note">Your progress and arrangement stay in this browser.</footer>
+		</main>
+
+		<!-- This pop-up shows the details of the goal you clicked. -->
+		<dialog aria-labelledby="title">
+			<button id="close" aria-label="Close">×</button>
+			<div id="detail"></div>
+		</dialog>
+
+		<!-- JavaScript makes the pictures and buttons interactive. -->
+		<script>
+			const photo = "2027-Future-Loading.png";
+
+			// Each goal has a label, title, image coordinates, story, and next step.
+			const goals = [
+				[
+					"May 2027",
+					"Walk with distinction",
+					"221 708 407 339",
+					"I can hear my kids cheering as I walk across the stage at Lanier Tech. After 17 years away from school, I went back, switched to cybersecurity and earned a 4.00 program GPA. In May I get to walk as an Honors Graduate with Distinction.",
+					"Decorate my cap with a little holographic sparkle.",
+				],
+				[
+					"Cybersecurity",
+					"My first investigation",
+					"0 720 245 257",
+					"I’m comparing timestamps on my laptop when I spot the clue that connects two events. I want a job where I can figure out what happened and help the person on the other end of the screen.",
+					"Turn a computer forensics lab into a sample case report for my portfolio.",
+				],
+				[
+					"Home",
+					"The red front door",
+					"0 1043 589 242",
+					"I’m coming home to a navy house in Dahlonega with white trim and gardenias by the porch. There’s room for a garden and backyard soccer, and my son can finish high school here.",
+					"Look for a rental with a level fenced yard and space for my own office.",
+				],
+				[
+					"Independence",
+					"Keys in my hand",
+					"0 1248 425 272",
+					"Soccer bags are packed, the car starts, and we’re on our way. I want something dependable with room for at least six, good mileage and enough personality for a Saturday car meet.",
+					"Compare fuel, insurance and monthly costs for my favorite three-row vehicles.",
+				],
+				[
+					"Savings",
+					"Room to breathe",
+					"403 1234 178 279",
+					"The rent is paid, the fridge is full and there’s still money in savings. An unexpected bill can come along without changing what goes on the dinner table.",
+					"Choose an amount I can set aside each payday and build from there.",
+				],
+				[
+					"Faith & family",
+					"Energy for my family",
+					"532 1218 320 295",
+					"I’m out in the yard kicking a ball with my girls. I want to feel healthier by graduation, stay grounded in my faith and have the energy to be fully present for my kids, especially during my son’s senior year.",
+					"Make time for a family walk or a backyard soccer game this week.",
+				],
+				[
+					"My home office",
+					"A workspace of my own",
+					"606 671 246 335",
+					"Sunlight pours through the bay window. My touchscreen and laptop sit on two sides of a black U-shaped desk, leaving the third clear for papers and visitors. Purple and teal lights glow behind my framed degree.",
+					"Sketch where the desk, lockable storage and reading chair will go so my screens stay private.",
+				],
+				[
+					"Coaching",
+					"Backyard soccer practice",
+					"553 1050 299 168",
+					"The park fields are booked, so I set up cones in our fenced backyard. The girls are already calling for the ball. We’ve got a flat patch of grass, a goal and a whole practice ahead of us.",
+					"Plan a small-space practice with dribbling, passing and a game of three-on-three.",
+				],
+			];
+			const $ = (s) => document.querySelector(s),
+				grid = $("#grid"),
+				modal = $("dialog"),
+				detail = $("#detail");
+			const key = "chrissy-vision-2027-v1";
+			let order = goals.map((_, i) => i),
+				done = new Set(),
+				moving = false,
+				first = null,
+				drag = null;
+			function warn() {
+				$("#note").textContent =
+					"Browser storage unavailable. Changes last only while this page is open.";
+			}
+			try {
+				const s = JSON.parse(localStorage.getItem(key));
+				// Keep progress from the original six-goal board.
+				if (s && Array.isArray(s.order) && s.order.slice().sort().join() === "0,1,2,3,4,5") {
+					s.order.push(6, 7);
+				}
+				if (s && Array.isArray(s.order) && s.order.slice().sort().join() == order.join()) {
+					order = s.order;
+					done = new Set(order.filter((i) => s.done.includes(i)));
+				}
+			} catch {
+				warn();
+			}
+			function save() {
+				try {
+					localStorage.setItem(key, JSON.stringify({ order, done: [...done] }));
+				} catch {
+					warn();
+				}
+			}
+			function art(i) {
+				return (
+					'<svg class="art" aria-hidden="true" viewBox="' +
+					goals[i][2] +
+					'" preserveAspectRatio="xMidYMid slice"><image width="852" height="1846" href="' +
+					photo +
+					'"/></svg>'
+				);
+			}
+			function swap(a, b) {
+				const x = order.indexOf(a),
+					y = order.indexOf(b);
+				[order[x], order[y]] = [b, a];
+				first = null;
+				save();
+				render();
+				grid.children[y].focus({ preventScroll: true });
+			}
+
+			const scene = $("#scene"),
+				canvas = $("#canvas"),
+				cards = $("main");
+			$("#paper").src = photo;
+			// Rectangles and marker positions in original wallpaper pixels.
+
+			// Each row places a clickable area on the wallpaper.
+			const regions = [
+				[0, 263, 704, 330, 325, 427, 804],
+				[1, 0, 712, 263, 285, 106, 870],
+				[6, 593, 678, 259, 325, 735, 899],
+				[2, 0, 1030, 553, 217, 361, 1160],
+				[7, 553, 1004, 299, 208, 763, 1159],
+				[3, 0, 1248, 412, 238, 202, 1398],
+				[4, 412, 1248, 143, 253, 481, 1424],
+				[5, 555, 1214, 297, 280, 663, 1407],
+			];
+
+			// Switch between the wallpaper and the cards.
+			function showCards(active) {
+				scene.hidden = active;
+				cards.hidden = !active;
+				window.scrollTo(0, 0);
+				(active ? $("#wall") : $("#cards")).focus({ preventScroll: true });
+			}
+			$("#cards").onclick = () => showCards(true);
+			$("#wall").onclick = () => showCards(false);
+			for (const [i, x, y, w, h, px, py] of regions) {
+				const b = document.createElement("button");
+				b.className = "spot";
+				b.dataset.goal = i;
+				b.title = goals[i][1];
+				b.style.cssText =
+					"left:" +
+					x / 8.52 +
+					"%;top:" +
+					y / 18.46 +
+					"%;width:" +
+					w / 8.52 +
+					"%;height:" +
+					h / 18.46 +
+					"%";
+				const pin = document.createElement("span");
+				pin.className = "pin";
+				pin.setAttribute("aria-hidden", "true");
+				pin.style.left = (100 * (px - x)) / w + "%";
+				pin.style.top = (100 * (py - y)) / h + "%";
+				b.append(pin);
+				b.onclick = () => openGoal(i);
+				canvas.append(b);
+			}
+			function refreshScene() {
+				$("#score").textContent = done.size + " / 8 unlocked";
+				$("#fill").style.width = (100 * done.size) / goals.length + "%";
+				for (const b of document.querySelectorAll(".spot")) {
+					const i = Number(b.dataset.goal),
+						ok = done.has(i);
+					b.classList.toggle("hit", ok);
+					b.firstChild.textContent = ok ? "✓" : "+";
+					b.setAttribute("aria-label", goals[i][1] + (ok ? ", achieved" : ""));
+				}
+			}
+
+
+			// Update the progress bar and build the cards.
+			function render() {
+				refreshScene();
+				$("#count").textContent = done.size + " / 8 dreams unlocked";
+				$("progress").value = done.size;
+				$("#hint").textContent = moving
+					? first === null
+						? "Choose the first picture to swap."
+						: "Now choose another picture to swap places."
+					: "Tap a picture to read my story and next step.";
+				$("#move").textContent = moving ? "✓ Done" : "⇄ Rearrange";
+				$("#move").setAttribute("aria-pressed", moving);
+				grid.replaceChildren();
+				for (const i of order) {
+					const b = document.createElement("button");
+					b.className =
+						"tile" + (done.has(i) ? " done" : "") + (first === i ? " selected" : "");
+					b.setAttribute(
+						"aria-label",
+						goals[i][1] +
+							(done.has(i) ? ", achieved" : "") +
+							(first === i ? ", selected" : ""),
+					);
+					b.innerHTML =
+						art(i) +
+						'<span class="shade"><small>' +
+						goals[i][0] +
+						"</small><strong>" +
+						goals[i][1] +
+						'</strong></span><span class="corner">' +
+						(moving ? "⇄" : done.has(i) ? "✓" : "↗︎") +
+						"</span>";
+					b.onclick = () => {
+						if (!moving) return openGoal(i);
+						if (first !== null) return swap(first, i);
+						first = i;
+						render();
+						if (!cards.hidden)
+							grid.children[order.indexOf(i)].focus({ preventScroll: true });
+					};
+					b.draggable = true;
+					b.ondragstart = (e) => {
+						drag = i;
+						e.dataTransfer.setData("text/plain", String(i));
+					};
+					b.ondragover = (e) => e.preventDefault();
+					b.ondrop = (e) => {
+						e.preventDefault();
+						if (drag !== null) swap(drag, i);
+						drag = null;
+					};
+					b.ondragend = () => (drag = null);
+					grid.append(b);
+				}
+			}
+
+			// Open the selected goal and connect its achievement button.
+			function openGoal(i) {
+				const [label, title, , story, step] = goals[i];
+				modal.className = "";
+				detail.innerHTML =
+					art(i) +
+					'<div class="copy"><small>' +
+					label +
+					'</small><h2 id="title">' +
+					title +
+					"</h2><p>" +
+					story +
+					"</p><small>My next step</small><p>" +
+					step +
+					'</p><button class="btn primary" id="toggle">' +
+					(done.has(i) ? "Undo achievement" : "Mark as achieved") +
+					"</button></div>";
+				$("#toggle").onclick = () => {
+					if (done.has(i)) done.delete(i);
+					else done.add(i);
+					save();
+					modal.close();
+					render();
+					if (!cards.hidden) grid.children[order.indexOf(i)].focus({ preventScroll: true });
+				};
+				modal.showModal();
+				modal.scrollTop = 0;
+			}
+			$("#move").onclick = () => {
+				moving = !moving;
+				first = null;
+				render();
+			};
+
+			$("#close").onclick = () => modal.close();
+			modal.onclick = (e) => {
+				if (e.target === modal) modal.close();
+			};
+			render();
+		</script>
+	</body>
+</html>
